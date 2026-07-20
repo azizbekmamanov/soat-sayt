@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ESSEL WATCHES — Design Tokens (Warm Brown + Gold Luxury)
+   TIME ZONE uslubi: iliq to'q jigarrang fon, oltin aksent, krem matn
+   ============================================================ */
+:root {
+  --background: #170F09;   /* eng quyuq iliq jigarrang fon */
+  --surface: #1E140C;      /* seksiya foni */
+  --card: #241811;         /* kartalar */
+  --primary: #3A2817;      /* iliq jigarrang (ikkilamchi to'ldirish) */
+  --gold: #C9A24A;         /* asosiy oltin aksent */
+  --gold-soft: #E0C079;    /* oltin hover / yorug' */
+  --text: #F4ECE0;         /* asosiy krem matn */
+  --muted: #A8998A;        /* ikkilamchi iliq-kulrang matn */
+  --border: #3A2A1C;       /* nozik iliq border */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* nozik gold selection */
+::selection {
+  background: var(--gold);
+  color: var(--background);
+}
+
+/* elegant scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 8px;
+  border: 2px solid var(--background);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* util: nozik gold ostki chiziq */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* util: display grotesk shrift — og'ir, siqiq, premium */
+.font-display {
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+/* sarlavha ichidagi oltin kursiv aksent so'z (namunadagidek) */
+.accent-italic {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* util: forma input */
+.tz-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 60%, transparent);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.tz-input::placeholder { color: var(--muted); }
+.tz-input:focus { border-color: var(--gold); }
+
+/* preloader spinner aylanishi */
+@keyframes tz-spin {
+  to { transform: rotate(360deg); }
+}
